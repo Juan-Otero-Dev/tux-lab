@@ -4,13 +4,14 @@ Write a web page, and a coach tells you what to fix and why, in plain words.
 
 I first built Tux Lab in December 2025, inside my own website. This is the 2026 rebuild, made from scratch and in small steps.
 
-**Working now:** the HTML coach. It reads a page the way a browser does and gives ten kinds of tips:
+**Working now:** the HTML coach reads a page the way a browser does. It finds tags that are never finished, never closed or closed twice,
+ids used for two things, pictures with no description, form fields with no label, links that go nowhere, pages that don't say
+their language, skipped headings, and a clickable `<div>` that should be a button.
 
-- **Broken:** a tag that is never finished, never closed or closed twice, or one id used for two things.
-- **Leaves people out:** a picture with no description, a form field with no label, a link that goes nowhere, a page that doesn't say its language, a skipped heading.
-- **Could be better:** a clickable `<div>` that should be a button.
+The CSS coach finds missing braces and semicolons, colors the browser can't read, words too close in color to the page behind them,
+tiny text, a hidden keyboard outline, fonts with no backup, `!important`, and one thing styled in two places.
 
-**Next:** the CSS coach, the JavaScript coach, a page to write in with a live view, and a record of what you have learned.
+**Next:** the JavaScript coach, a page to write in with a live view, and a record of what you have learned.
 
 ## Try it
 

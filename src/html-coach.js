@@ -1,11 +1,11 @@
 // The HTML coach. It reads a page and says what to fix, and why it matters, in words a beginner knows.
-import { EMPTY, lineAt, readHtml } from './read-html.js';
+import { EMPTY, readHtml } from './read-html.js';
+import { teller } from './tips.js';
 
 // HTML lets you leave these closing tags out.
 const OPTIONAL = new Set(['html', 'head', 'body', 'p', 'li', 'dt', 'dd', 'tr', 'td', 'th', 'thead', 'tbody', 'tfoot', 'option', 'optgroup', 'colgroup', 'caption', 'rt', 'rp']);
 const NO_LABEL_NEEDED = new Set(['hidden', 'submit', 'reset', 'button', 'image']);
 
-/** kind: "broken" = the page won't do what you wrote. "people" = somebody is left out. "better" = works, but there is a nicer way. */
 export const LESSONS = {
   'tag-unfinished': { kind: 'broken', skill: 'tags', why: 'The browser reads on until it finds the end, so it swallows what comes after.' },
   'tag-not-closed': { kind: 'broken', skill: 'tags', why: 'Everything after it ends up inside it, so styles and layout spread further than you meant.' },
@@ -22,8 +22,7 @@ export const LESSONS = {
 /** The tips for a page, in the order they appear: { rule, kind, skill, line, start, end, say, why }. */
 export function coachHtml(text) {
   const { tags, unfinished } = readHtml(text);
-  const tips = [];
-  const tip = (rule, { start, end = text.length }, say) => tips.push({ rule, ...LESSONS[rule], line: lineAt(text, start), start, end, say });
+  const { tip, done } = teller(text, LESSONS);
 
   const labelled = new Set(tags.filter(t => t.name === 'label' && !t.close && t.attrs.get('for')).map(t => t.attrs.get('for')));
   const ids = new Set();
@@ -79,5 +78,5 @@ export function coachHtml(text) {
   function notClosed(t) {
     if (!OPTIONAL.has(t.name)) tip('tag-not-closed', t, `<${t.name}> is never closed. Add </${t.name}> where it should end.`);
   }
-  return tips.sort((a, b) => a.start - b.start);
+  return done();
 }

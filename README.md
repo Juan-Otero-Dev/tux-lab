@@ -11,7 +11,11 @@ their language, skipped headings, and a clickable `<div>` that should be a butto
 The CSS coach finds missing braces and semicolons, colors the browser can't read, words too close in color to the page behind them,
 tiny text, a hidden keyboard outline, fonts with no backup, `!important`, and one thing styled in two places.
 
-**Next:** the JavaScript coach, a page to write in with a live view, and a record of what you have learned.
+The JavaScript coach finds the slips that puzzle people most: a missing bracket, `=` where `===` was meant, `go()` where a click needs
+`go`, a `return` with its value on the next line, an error that is caught and hidden, and text from visitors put into the page as code.
+It also points out `==` and `var`.
+
+**Next:** a page to write in with a live view, and a record of what you have learned.
 
 ## Try it
 

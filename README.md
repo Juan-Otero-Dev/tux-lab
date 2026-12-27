@@ -15,12 +15,14 @@ The JavaScript coach finds the slips that puzzle people most: a missing bracket,
 `go`, a `return` with its value on the next line, an error that is caught and hidden, and text from visitors put into the page as code.
 It also points out `==` and `var`.
 
-**Next:** a page to write in with a live view, and a record of what you have learned.
+It keeps score of what you have learned. A lesson counts when you fix the problem, not when you delete the thing it was about.
+
+**Next:** a page to write in, with a live view.
 
 ## Try it
 
 ```sh
-node -e "import('./src/html-coach.js').then(c => console.log(c.coachHtml('<img src=\"bike.png\">')))"
+node -e "import('./src/coach.js').then(c => console.log(c.coach({ html: '<img src=\"bike.png\">', js: 'if (a = 1) go()' })))"
 npm test
 ```
 

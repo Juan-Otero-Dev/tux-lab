@@ -17,16 +17,20 @@ It also points out `==` and `var`.
 
 It keeps score of what you have learned. A lesson counts when you fix the problem, not when you delete the thing it was about.
 
-**Next:** a page to write in, with a live view.
+And there is a page to do it all in: code on one side, your page live on the other, and the coach underneath with one tip at a
+time. Click something on the page to find its code, or add a ready-made part.
+
+**Next:** a proper introduction, with a demo.
 
 ## Try it
 
+You need a browser and any static file server. From the project folder:
+
 ```sh
-node -e "import('./src/coach.js').then(c => console.log(c.coach({ html: '<img src=\"bike.png\">', js: 'if (a = 1) go()' })))"
-npm test
+python3 -m http.server 8000
 ```
 
-It needs Node 22 and nothing else.
+Open http://localhost:8000. The tests need Node 22 and nothing else: `npm test`.
 
 ## License
 

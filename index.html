@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tux Lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/style.css">
+<script type="module" src="src/app.js"></script>
+</head>
+<body>
+<nav class="side" aria-label="Pages to practice on">
+  <h1>Tux Lab</h1>
+  <div id="lessons"></div>
+  <section class="know" aria-labelledby="know-title">
+    <h2 id="know-title">What you know</h2>
+    <p id="know-how"></p>
+    <ul id="know"></ul>
+    <button type="button" id="forget" hidden>Forget it all</button>
+  </section>
+  <p class="side__note" id="kept">Your work stays in this browser. Nothing is sent anywhere.</p>
+</nav>
+
+<main class="work" id="work">
+  <section class="pane" aria-labelledby="title">
+    <div class="about">
+      <div>
+        <h2 id="title"></h2>
+        <p id="about"></p>
+      </div>
+      <div class="tools">
+        <button type="button" id="again">Start over</button>
+        <button type="button" id="download">Download</button>
+      </div>
+    </div>
+    <div class="bar">
+      <div class="tabs" role="tablist" aria-label="Code">
+        <button type="button" role="tab" id="tab-html" aria-controls="view-html">HTML<span></span></button>
+        <button type="button" role="tab" id="tab-css" aria-controls="view-css">CSS<span></span></button>
+        <button type="button" role="tab" id="tab-js" aria-controls="view-js">JavaScript<span></span></button>
+      </div>
+      <div class="tools">
+        <button type="button" id="add"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12"/></svg>Add a part</button>
+      </div>
+    </div>
+    <div class="view" role="tabpanel" id="view-html" aria-labelledby="tab-html"><div class="editor" data-label="HTML"></div></div>
+    <div class="view" role="tabpanel" id="view-css" aria-labelledby="tab-css" hidden><div class="editor" data-label="CSS"></div></div>
+    <div class="view" role="tabpanel" id="view-js" aria-labelledby="tab-js" hidden><div class="editor" data-label="JavaScript"></div></div>
+    <section class="coach" id="coach" aria-label="Coach">
+      <p id="fixed" role="status" hidden></p>
+      <div class="coach__top">
+        <p id="kind"></p>
+        <div class="tools" id="turn">
+          <button type="button" id="back" aria-label="Tip before">‹</button>
+          <span id="count"></span>
+          <button type="button" id="next" aria-label="Next tip">›</button>
+        </div>
+      </div>
+      <div aria-live="polite">
+        <p id="say"></p>
+        <p id="why"></p>
+      </div>
+      <button type="button" id="go"></button>
+    </section>
+  </section>
+
+  <div class="split" id="split" role="separator" aria-label="Resize the editor" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="70" tabindex="0"></div>
+
+  <section class="pane shown" aria-label="Your page">
+    <div class="bar">
+      <div class="tools" role="group" aria-label="Width of your page">
+        <button type="button" data-width="375" aria-pressed="false">Phone</button>
+        <button type="button" data-width="768" aria-pressed="false">Tablet</button>
+        <button type="button" data-width="" aria-pressed="true">Full</button>
+      </div>
+      <div class="tools">
+        <button type="button" id="pick" aria-pressed="false">Pick on the page</button>
+        <button type="button" id="expand" aria-pressed="false">Expand</button>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <!-- allow-scripts runs the learner's code; without allow-same-origin that code can't reach this page or its storage -->
+      <iframe id="preview" title="Your page" sandbox="allow-scripts allow-forms"></iframe>
+    </div>
+    <section class="messages" aria-label="Messages from your page" hidden><ul id="messages"></ul></section>
+  </section>
+</main>
+
+<dialog id="parts" aria-labelledby="parts-title">
+  <div class="parts__top">
+    <div>
+      <h2 id="parts-title">Add a part</h2>
+      <p>This is how each one looks in your page. It goes on the empty line your cursor is on, or at the end.</p>
+    </div>
+    <button type="button" id="parts-close">Close</button>
+  </div>
+  <ul id="parts-list"></ul>
+</dialog>
+</body>
+</html>

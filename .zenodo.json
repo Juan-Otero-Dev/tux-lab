@@ -1,0 +1,31 @@
+{
+  "title": "Tux Lab",
+  "upload_type": "software",
+  "description": "<p>Leave one semicolon out of a stylesheet and the browser says nothing. Two lines quietly stop working and a beginner is left staring at a page that looks a little wrong with no idea where to start. I know a lot of people give up right there, and it has nothing to do with whether they could learn it.</p><p>Tux Lab is a place to write a web page while a coach reads along with you. You type on one side, you see the page live on the other, and the coach gives you one tip at a time that says what to fix, why it matters, and which line to look at. It starts with whatever breaks the page, then moves on to what isn't safe and what leaves somebody out, like a picture with no description for a person who can't see it. If you fix the same kind of problem three times, it counts as something you know.</p><p>I built it for beginners, for the people who teach them, and for anyone who wants a patient second pair of eyes. It runs in your browser with nothing to install beyond a simple file server, and what you write stays there. I first made it in December 2025 as part of my own website, and this is the 2026 rebuild, made from scratch. It knows plain HTML, CSS, and JavaScript, and it can miss things, so \"nothing to fix\" means the coach found nothing and not that the page is perfect. The code is public to read, study, and use for noncommercial work. That missing semicolon still happens to all of us, however now somebody tells you where it went.</p>",
+  "creators": [
+    {
+      "name": "Otero, Juan",
+      "orcid": "0009-0006-9361-2496"
+    }
+  ],
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "keywords": [
+    "web development",
+    "learning to code",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "accessibility",
+    "code editor",
+    "programming education"
+  ],
+  "language": "eng",
+  "version": "1.0.0",
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "https://github.com/Juan-Otero-Dev/tux-lab/tree/v1.0.0",
+      "resource_type": "software"
+    }
+  ]
+}
